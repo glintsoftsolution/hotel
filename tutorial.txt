@@ -1,0 +1,121 @@
+https://tutorial101.blogspot.com/2022/05/laravel-9-crud-create-read-update-and.html
+
+php artisan storage:link
+rm public/storage
+rm -r public/storage
+Permissions
+..........................
+chmod -R 755 storage/
+chmod -R 755 public/storage
+
+Virtual host
+content of the httpd.conf file located in the xampp folder \xampp\apache\conf\extra:
+
+ADDING FOREIGN KEY TO A TABLE
+ALTER TABLE `comments` ADD CONSTRAINT `comments_post_id_foreign` FOREIGN KEY (`post_id`) REFERENCES `posts`(`id`) ON DELETE CASCADE ON UPDATE RESTRICT;
+.............................................................
+FIX MYSQL NOT STARTING
+https://write.corbpie.com/how-to-fix-mysql-not-starting-in-xampp/
+
+php artisan cache:clear 
+php artisan config:clear
+
+php artisan config:cache
+php artisan route:cache
+php artisan view:cache
+php artisan optimize
+
+
+
+TRUNCATE rooms
+
+mysql version
+....................................
+select version() as 'mysql version'
+
+
+php artisan make:model utility -mr
+
+php artisan make:model undertakingPayment -mr
+
+Admin pass
+..........................................
+UPDATE `users` SET `password` = '$2y$10$7r6Xjpb0/lFNVvNb2132F.b1WwNyUtrTNclGdKiGWqenF3D2MeN.2' WHERE `users`.`id` = 1;
+
+................................................
+[ngClass]="todo.taskCompleted ? 'green': 'red'"
+[style.background-color]="todo.taskCompleted?'green':'red'"?
+
+
+MODEL RELATIONSHIP
+............................................
+public function user()
+{
+    return $this->belongsTo('User')->select(['id', 'username']);
+}
+
+
+BACKUP
+___________________________
+php artisan make:command DatabaseBackUp
+
+
+Laravel increment and decrement the backend value
+........................................................
+public function increment(Request $request){
+        $id = $request->id;
+        $rate = $request->rate;
+        $qty = $request->qty;
+        $ind_tot = $request->ind_tot;
+        $input = $request->all();
+        $qty_up = $qty+1;
+        $ind_tot = $ind_tot+$rate;
+        if(Session::has('cart_sess')){
+            $cart = Session::get('cart_sess');
+            foreach ($cart as $key => $value){
+                if($cart[$key]['id'] == $id){
+                    $cart = $cart->replace([$cart[$key]['qty'] => $qty_up, $cart[$key]['ind_tot'] => $ind_tot]);
+                    Session::set('cart_sess', $cart);
+                }
+            }
+        }
+        return response()->json($qty_up, 200);
+    }
+
+
+REPAIR MYSQL ERROR
+https://stackoverflow.com/questions/60864367/1030-got-error-176-read-page-with-wrong-checksum-from-storage-engine-aria
+
+https://laravel.com/docs/8.x/eloquent-mutators (casting)
+
+quaries
+...........................
+ALTER TABLE `products` ADD `SellingPresentation` VARCHAR(255) NOT NULL AFTER `SpriceSingle`;
+
+UPDATE `products` SET `SellingPresentation` = 'piece' WHERE `products`.`id` = 20;
+
+I made changes to
+auth.php
+    'password_timeout' => 525600,
+
+Data::whereBetween('created_at', [Carbon::now()->startOfWeek(), Carbon::now()->endOfWeek()])->get();
+
+// from monday to friday
+whereBetween('created_at', [
+    Carbon\Carbon::parse('last monday')->startOfDay(),
+    Carbon\Carbon::parse('next friday')->endOfDay(),
+])
+
+    // get Records for the week (sunday & saturday)
+public function weeklySales()
+ {
+    $weekly = order::whereBetween('created_at', [
+      now()->locale('en')->startOfWeek(),
+      now()->locale('en')->endOfWeek(),
+    ])
+    ->get();
+    return $weekly;
+ }
+
+// count
+$report->callsCount = $calls->count();
